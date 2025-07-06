@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "Oudu Core Extend(RTX)",
+    'name': "Odoo Core Extend(RTX)",
 
     'summary': """
-        Oudu Core for IOT
+        Basic modules of Odoo business
     """,
 
-    'description': """Oudu Core for IOT
+    'description': """Basic modules of Odoo business
                     More Support：
                     18951631470
                     zou.jason@qq.com

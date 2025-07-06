@@ -68,3 +68,8 @@ msgstr "发票管理"
 #: model:ir.ui.menu,name:website.menu_website_configuration
 msgid "Website"
 msgstr "网站管理"
+
+#. module: hr
+#: model:ir.ui.menu,name:hr.menu_hr_root
+msgid "Employees"
+msgstr "员工管理"
