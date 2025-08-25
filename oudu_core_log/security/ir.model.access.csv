@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sync_log_user,access.sync_log_user,model_sync_log,base.group_user,1,1,1,1
+access_sync_log_reference_user,access.sync_log_reference_user,model_sync_log_reference,base.group_user,1,1,1,1
