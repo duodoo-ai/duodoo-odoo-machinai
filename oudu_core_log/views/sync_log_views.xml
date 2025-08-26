@@ -118,12 +118,11 @@
                 </group>
 
                 <!-- 字段搜索 -->
+                <field name="content" string="日志详情"/>
                 <field name="reference_model" string="业务模型"/>
-                <field name="reference_names" string="关联单据"/>
                 <field name="log_level" string="日志级别"/>
                 <field name="user_id" string="操作人"/>
                 <field name="sync_time" string="同步时间"/>
-                <field name="content" string="日志详情"/>
             </search>
         </field>
     </record>

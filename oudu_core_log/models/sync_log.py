@@ -69,7 +69,6 @@ class SyncLogReference(models.Model):
                 for ref in refs:
                     ref.display_name = f"无效记录({model_name}-{ref.record_id})"
 
-    @api.depends('model_name', 'record_id')
     def _compute_open_button(self):
         """打开关联的业务记录（优化版）"""
         self.ensure_one()
@@ -156,8 +155,9 @@ class SyncLog(models.Model):
     # 计算字段：动态显示关联记录
     reference_names = fields.Char(
         string='关联单据',
-        compute='_compute_reference_names'
+        compute='_compute_reference_names',
     )
+
     # 计算字段：关联模型列表
     reference_model = fields.Char(
         string="关联业务模型",
