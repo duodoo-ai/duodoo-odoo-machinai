@@ -103,10 +103,10 @@
                 <filter string="警告日志" name="warnings" domain="[('log_level','=','warning')]"/>
                 <filter string="信息日志" name="info" domain="[('log_level','=','info')]"/>
 
-                <!-- 按时间范围搜索 -->
+                <!-- 按时间范围搜索 - 修正后的语法 -->
                 <filter string="今天" name="today" domain="[('sync_time', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')), ('sync_time', '&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))]"/>
-                <filter string="本周" name="this_week" domain="[('sync_time', '&gt;=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d'))]"/>
-                <filter string="本月" name="this_month" domain="[('sync_time', '&gt;=', context_today().replace(day=1).strftime('%Y-%m-%d'))]"/>
+                <filter string="本周" name="this_week" domain="[('sync_time', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="本月" name="this_month" domain="[('sync_time', '&gt;=', context_today().strftime('%Y-%m-01'))]"/>
 
                 <!-- 日期范围筛选器 -->
                 <filter string="同步时间" name="sync_time_filter" date="sync_time"/>
