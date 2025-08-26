@@ -24,6 +24,7 @@
 
     'data': [
         'security/ir.model.access.csv',
+        'views/sync_log_reference_views.xml',
         'views/sync_log_views.xml',
     ],
     'installable': True,

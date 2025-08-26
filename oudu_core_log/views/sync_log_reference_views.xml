@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 关联记录的表单视图 -->
+    <record id="view_sync_log_reference_form" model="ir.ui.view">
+        <field name="name">sync.log.reference.form</field>
+        <field name="model">sync.log.reference</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="log_id" readonly="1"/>
+                        <field name="model_name" readonly="1" string="业务模型"/>
+                        <field name="record_id" readonly="1" string="记录ID"/>
+                        <field name="display_name" readonly="1" string="记录名称"/>
+                    </group>
+                    <footer>
+                        <button name="open_related_record" type="object"
+                                string="打开关联记录" class="btn-primary"
+                                invisible="['model_name', '=', False]"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 关联记录的树状视图 -->
+    <record id="view_sync_log_reference_tree" model="ir.ui.view">
+        <field name="name">sync.log.reference.tree</field>
+        <field name="model">sync.log.reference</field>
+        <field name="arch" type="xml">
+            <list decoration-info="model_name != False" decoration-muted="model_name == False">
+                <field name="log_id" invisible="1"/>
+                <field name="model_name" string="业务模型"/>
+                <field name="record_id" string="记录ID"/>
+                <field name="display_name" string="记录名称"/>
+                <button name="open_related_record" type="object"
+                        string="打开"
+                        icon="fa-external-link" class="oe_stat_button"
+                        invisible="['model_name', '=', False]"/>
+            </list>
+        </field>
+    </record>
+</odoo>
