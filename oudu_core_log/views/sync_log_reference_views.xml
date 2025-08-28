@@ -12,6 +12,8 @@
                         <field name="model_name" readonly="1" string="业务模型"/>
                         <field name="record_id" readonly="1" string="记录ID"/>
                         <field name="display_name" readonly="1" string="记录名称"/>
+                        <field name="log_ref_date" readonly="1" string="关联时间"/>
+                        <field name="log_ref_user" readonly="1" string="操作人"/>
                     </group>
                     <footer>
                         <button name="open_related_record" type="object"
@@ -33,6 +35,8 @@
                 <field name="model_name" string="业务模型"/>
                 <field name="record_id" string="记录ID"/>
                 <field name="display_name" string="记录名称"/>
+                <field name="log_ref_date" string="关联时间"/>
+                <field name="log_ref_user" string="操作人"/>
                 <button name="open_related_record" type="object"
                         string="打开"
                         icon="fa-external-link" class="oe_stat_button"

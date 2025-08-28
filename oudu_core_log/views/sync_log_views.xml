@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- 添加在文件末尾</odoo>标签之前 -->
+    <record id="act_open_related_record" model="ir.actions.act_window">
+        <field name="name">打开关联记录</field>
+        <field name="res_model">sync.log.reference</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
     <!-- 优化树形视图 -->
     <record id="view_sync_log_tree" model="ir.ui.view">
         <field name="name">sync.log.tree</field>
@@ -11,13 +20,13 @@
                   decoration-info="log_level == 'info'"
                   create="0" edit="0" delete="0">
                 <!-- 添加智能按钮列 -->
-                <field name="reference_ids" widget="many2many_tags" string="关联记录" optional="hide"/>
-                <field name="sync_time" string="时间" optional="show"/>
-                <field name="log_level" string="级别" optional="show"/>
-                <field name="reference_names" string="关联单据" optional="show"/>
-                <field name="reference_model" string="业务模型" optional="show"/>
-                <field name="user_id" string="操作人" optional="show"/>
-                <field name="content" string="日志详情" optional="show"/>
+                <field name="reference_ids" widget="many2many_tags" optional="hide"/>
+                <field name="sync_time" optional="show"/>
+                <field name="log_level" optional="show"/>
+                <field name="reference_names" optional="show"/>
+                <field name="reference_model" optional="show"/>
+                <field name="user_id" optional="show"/>
+                <field name="content" optional="show"/>
                 <!-- 添加按钮快速操作 -->
                 <button name="action_view_details" type="object" string="查看详情" class="oe_stat_button" icon="fa-external-link"/>
             </list>
@@ -42,11 +51,11 @@
                 </header>
                 <sheet>
                     <div class="oe_title">
-                        <h1><field name="sync_time" string="同步时间" readonly="1"/></h1>
+                        <h1><field name="sync_time" readonly="1"/></h1>
                         <h2>
-                            <field name="log_level" string="级别" widget="selection" readonly="1"/>
+                            <field name="log_level" widget="selection" readonly="1"/>
                             <span>由</span>
-                            <field name="user_id" string="操作人" readonly="1"/>
+                            <field name="user_id" readonly="1"/>
                             <span>创建</span>
                         </h2>
                     </div>
@@ -61,18 +70,13 @@
                         <group string="关联信息">
                             <field name="reference_model" readonly="1"/>
                             <field name="reference_names" readonly="1"/>
-                            <field name="reference_ids" readonly="1"
-                               context="{'form_view_ref': 'view_sync_log_reference_form'}"
-                               widget="many2many_tags">
-                                <list>
-                                    <field name="model_name" string="模型"/>
-                                    <field name="record_id" string="记录ID"/>
-                                    <field name="display_name" string="记录名称" widget="statinfo"/>
-                                    <button name="open_related_record" type="object"
-                                           string="打开"
-                                           icon="fa-external-link"
-                                           class="oe_stat_button"/>
-                                </list>
+                            <field name="reference_ids" widget="many2many_tags">
+                              <list>
+                                    <!-- 新增列表字段 -->
+                                    <field name="display_name" string="关联单据" widget="statinfo"/>
+                                    <field name="model_name" string="业务模型"/>
+                                    <field name="record_id" string="记录编号"/>
+                                    </list>
                             </field>
                         </group>
                     </group>
@@ -118,11 +122,11 @@
                 </group>
 
                 <!-- 字段搜索 -->
-                <field name="content" string="日志详情"/>
-                <field name="reference_model" string="业务模型"/>
-                <field name="log_level" string="日志级别"/>
-                <field name="user_id" string="操作人"/>
-                <field name="sync_time" string="同步时间"/>
+                <field name="content"/>
+                <field name="reference_model"/>
+                <field name="log_level"/>
+                <field name="user_id"/>
+                <field name="sync_time"/>
             </search>
         </field>
     </record>

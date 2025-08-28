@@ -44,30 +44,47 @@ class SyncLogReference(models.Model):
     # 计算显示名称
     @api.depends('model_name', 'record_id')
     def _compute_display_name(self):
-        """批量处理显示名称计算，减少数据库查询次数"""
-        # 按模型分组处理
+        """优化版显示名称计算，解决新建记录缓存问题"""
+        # 按模型分组处理（提升性能）
         model_groups = {}
         for ref in self:
             if ref.model_name not in model_groups:
                 model_groups[ref.model_name] = []
             model_groups[ref.model_name].append(ref)
 
-        # 批量查询每个模型的记录
+        # 批量查询每个模型的记录（使用sudo绕过权限检查）
         for model_name, refs in model_groups.items():
             try:
-                model = self.env[model_name]
+                # 检查模型是否存在
+                if model_name not in self.env:
+                    raise KeyError(f"模型 {model_name} 不存在")
+
+                model = self.env[model_name].sudo()
                 record_ids = [r.record_id for r in refs]
 
-                # 批量查询记录名称
-                records = model.browse(record_ids)
-                record_names = {r.id: r.display_name for r in records}
+                # 批量查询并过滤已删除记录
+                records = model.browse(record_ids).exists()
+                name_mapping = {r.id: r.display_name for r in records}
 
                 for ref in refs:
-                    ref.display_name = record_names.get(ref.record_id, f"{model_name}-{ref.record_id}")
-            except Exception as e:
-                _logger.error("计算显示名称失败: %s", str(e))
+                    if ref.record_id in name_mapping:
+                        ref.display_name = f"{name_mapping[ref.record_id]}({model_name}-{ref.record_id})"
+                    else:
+                        # 添加详细调试信息
+                        ref.display_name = f"待确认记录({model_name}-{ref.record_id})"
+                        _logger.warning(
+                            "记录不存在或权限不足 - 模型:%s ID:%s 操作人:%s",
+                            model_name, ref.record_id, self.env.user.name
+                        )
+
+            except KeyError as e:
+                _logger.error("模型不存在: %s", str(e))
                 for ref in refs:
-                    ref.display_name = f"无效记录({model_name}-{ref.record_id})"
+                    ref.display_name = f"无效模型({model_name})"
+            except Exception as e:
+                _logger.exception("显示名称计算异常")
+                for ref in refs:
+                    ref.display_name = f"计算错误({model_name}-{ref.record_id})"
 
     def _compute_open_button(self):
         """打开关联的业务记录（优化版）"""
@@ -119,6 +136,9 @@ class SyncLogReference(models.Model):
             }
         except Exception as e:
             raise UserError(f"无法打开关联记录: {str(e)}")
+
+    log_ref_date = fields.Datetime(string='关联时间', default=fields.Datetime.now)
+    log_ref_user = fields.Many2one('res.users', string='操作人', default=lambda self: self.env.user)
 
 
 class SyncLog(models.Model):
