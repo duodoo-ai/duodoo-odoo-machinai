@@ -27,6 +27,7 @@
                 <field name="reference_model" optional="show"/>
                 <field name="user_id" optional="show"/>
                 <field name="content" optional="show"/>
+                <field name="id" optional="hide"/>
                 <!-- 添加按钮快速操作 -->
                 <button name="action_view_details" type="object" string="查看详情" class="oe_stat_button" icon="fa-external-link"/>
             </list>
