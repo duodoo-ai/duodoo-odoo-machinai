@@ -68,7 +68,7 @@ class SyncLogReference(models.Model):
 
                 for ref in refs:
                     if ref.record_id in name_mapping:
-                        ref.display_name = f"{name_mapping[ref.record_id]}({model_name}-{ref.record_id})"
+                        ref.display_name = f"单号：{name_mapping[ref.record_id]}(分录ID：{model_name}-{ref.record_id})"
                     else:
                         # 添加详细调试信息
                         ref.display_name = f"待确认记录({model_name}-{ref.record_id})"
